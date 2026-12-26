@@ -171,11 +171,6 @@ img { max-width: 100%; display: block; }
   transform: translate(-50%, -50%) rotate(45deg);
 }
 
-.map {
-  border: 1px solid var(--sage-light);
-  padding: 8px; margin-bottom: 28px;
-}
-.map iframe { display: block; width: 100%; height: 340px; border: 0; }
 
 .btn {
   display: inline-block;
