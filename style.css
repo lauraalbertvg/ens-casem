@@ -1,0 +1,281 @@
+:root {
+  --paper: #ffffff;
+  --ink: #1c1c1c;
+  --ink-soft: #4a4a4a;
+  --sage: #6f8f74;        /* línies verticals de la invitació */
+  --sage-light: #e8efe8;
+  --forest: #2e4a35;      /* verd del monograma */
+  --serif: "Jost", "Segoe UI", Helvetica, Arial, sans-serif;
+  --script: "Mrs Saint Delafield", "Brush Script MT", cursive;  /* només per a "Laura i Albert" */
+  --display: "Josefin Sans", "Jost", "Segoe UI", sans-serif;    /* títols */
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.6;
+  text-align: center;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+/* ---------- Navegació ---------- */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+  display: flex; justify-content: center; gap: clamp(14px, 4vw, 40px);
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, .85);
+  backdrop-filter: blur(6px);
+  font-size: 15px; letter-spacing: .08em; text-transform: uppercase;
+  transform: translateY(-100%);
+  transition: transform .35s ease;
+}
+.nav.is-visible { transform: none; box-shadow: 0 1px 0 var(--sage-light); }
+.nav a { color: var(--ink); text-decoration: none; }
+.nav a:hover { color: var(--sage); }
+
+/* ---------- Portada ---------- */
+.hero {
+  position: relative;
+  min-height: 100vh; min-height: 100svh;
+  display: grid; place-items: center;
+  padding: 72px 16px 48px;
+  overflow: hidden;
+}
+.hero__leaves {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  pointer-events: none;
+}
+.hero__content { position: relative; max-width: 760px; }
+
+.kicker {
+  margin: 0;
+  font-size: clamp(18px, 2.4vw, 24px);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: .28em;
+}
+
+.script {
+  font-family: var(--script);
+  font-weight: 400;
+  line-height: 1;
+  word-spacing: .18em;
+  margin: 0;
+}
+.hero h1 {
+  font-size: clamp(76px, 15vw, 150px);
+  margin: .1em 0 .15em;
+}
+.hero h1 .amp { font-size: .8em; }
+
+.lead { font-size: clamp(18px, 2.4vw, 26px); margin: 0 0 1.6em; }
+
+.date-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  max-width: 420px; margin: 0 auto 1.4em;
+  font-size: clamp(19px, 2.4vw, 25px);
+}
+.date-row > span:first-child { text-align: right; padding-right: 1.4em; }
+.date-row > span:last-child  { text-align: left;  padding-left: 1.4em; }
+.date-row__mid {
+  border-left: 2px solid var(--sage);
+  border-right: 2px solid var(--sage);
+  padding: .3em 1.6em;
+  line-height: 1.45;
+}
+
+.place { font-size: clamp(19px, 2.4vw, 25px); margin: 0 0 1em; }
+
+.heart-line { width: 200px; color: var(--ink); margin: 1em auto 0; }
+
+/* ---------- Compte enrere ---------- */
+.countdown {
+  background: var(--sage-light);
+  padding: 48px 16px 56px;
+}
+.countdown__grid {
+  display: flex; justify-content: center; gap: clamp(14px, 5vw, 56px);
+  margin-top: 16px;
+}
+.countdown__grid div { min-width: 64px; }
+.countdown__grid span {
+  display: block;
+  font-size: clamp(36px, 7vw, 60px);
+  color: var(--forest);
+  line-height: 1.1;
+}
+.countdown__grid small {
+  font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft);
+}
+
+/* ---------- Seccions ---------- */
+.section {
+  max-width: 760px; margin: 0 auto;
+  padding: 80px 16px;
+  scroll-margin-top: 50px;
+}
+/* Títols de secció i missatges: tipografia moderna (els noms segueixen en cal·ligrafia) */
+.section h2, .footer__msg, .rsvp__thanks .script {
+  font-family: var(--display);
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: .2em;
+  word-spacing: normal;
+  line-height: 1.15;
+  color: var(--forest);
+}
+.section h2 { font-size: clamp(34px, 6vw, 50px); }
+.section__intro { font-size: clamp(19px, 2.4vw, 24px); margin: .4em 0 1.8em; }
+.note { color: var(--ink-soft); font-style: italic; font-size: 17px; margin-top: 2em; }
+
+.timeline { list-style: none; padding: 0; margin: 0 auto; max-width: 460px; }
+.timeline li {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 24px;
+  text-align: left;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--sage-light);
+}
+.timeline__time {
+  grid-row: span 2;
+  align-self: center; text-align: right;
+  padding-right: 24px;
+  border-right: 2px solid var(--sage);
+  font-size: 24px;
+}
+.timeline__what { font-size: 22px; }
+.timeline__where { color: var(--ink-soft); font-size: 16px; }
+
+.divider { display: flex; justify-content: center; }
+.divider span {
+  width: 120px; height: 1px; background: var(--sage);
+  position: relative;
+}
+.divider span::after {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 7px; height: 7px; background: var(--sage);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.map {
+  border: 1px solid var(--sage-light);
+  padding: 8px; margin-bottom: 28px;
+}
+.map iframe { display: block; width: 100%; height: 340px; border: 0; }
+
+.btn {
+  display: inline-block;
+  padding: 12px 30px;
+  border: 1px solid var(--sage);
+  color: var(--forest);
+  text-decoration: none;
+  font-size: 16px; letter-spacing: .1em; text-transform: uppercase;
+  transition: background .2s, color .2s;
+}
+.btn:hover, .btn:focus-visible { background: var(--sage); color: #fff; }
+.btn--solid { background: var(--forest); border-color: var(--forest); color: #fff; }
+.btn--solid:hover, .btn--solid:focus-visible { background: var(--sage); border-color: var(--sage); }
+
+/* ---------- Formulari de confirmació ---------- */
+.rsvp {
+  max-width: 480px; margin: 0 auto;
+  text-align: left;
+}
+.field { display: block; border: 0; padding: 0; margin: 0 0 22px; }
+.field > span, .field legend {
+  display: block; margin-bottom: 6px; padding: 0;
+  font-size: 17px;
+}
+.field small { color: var(--ink-soft); font-size: 14px; }
+.field__label { display: block; margin-bottom: 6px; font-size: 17px; }
+.counts { display: flex; gap: 36px; flex-wrap: wrap; }
+.counts label { display: flex; align-items: baseline; gap: 10px; font-size: 17px; }
+.rsvp .counts input[type="number"] { width: 70px; text-align: center; }
+.rsvp input[type="text"], .rsvp input[type="number"], .rsvp textarea {
+  width: 100%;
+  font: inherit; font-size: 17px; color: var(--ink);
+  background: #fff;
+  border: 0; border-bottom: 1px solid var(--sage);
+  padding: 8px 2px;
+  border-radius: 0;
+}
+.rsvp textarea { border: 1px solid var(--sage-light); border-bottom-color: var(--sage); padding: 8px 10px; resize: vertical; }
+.rsvp input[type="number"] { width: 90px; }
+.rsvp input:focus, .rsvp textarea:focus { outline: none; border-bottom: 2px solid var(--forest); }
+.rsvp input::placeholder, .rsvp textarea::placeholder { color: #aaa; }
+.choice { display: flex; gap: 28px; flex-wrap: wrap; }
+.choice label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 17px; }
+.choice input { accent-color: var(--forest); width: 18px; height: 18px; margin: 0; }
+.people { display: grid; gap: 14px; margin-bottom: 22px; }
+.person {
+  border: 1px solid var(--sage-light);
+  border-left: 3px solid var(--sage);
+  padding: 14px 16px 4px;
+}
+.person__title {
+  margin: 0 0 10px;
+  font-size: 14px; font-weight: 500;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--forest);
+}
+.person .field { margin-bottom: 14px; }
+.person .field > span { font-size: 15px; }
+.rsvp button { display: block; margin: 32px auto 0; font-family: inherit; cursor: pointer; }
+.rsvp button:disabled { opacity: .6; cursor: wait; }
+.rsvp__error { color: #9b3b3b; text-align: center; font-size: 16px; }
+.rsvp__thanks .script { font-size: clamp(30px, 5vw, 42px); margin-bottom: 10px; }
+
+/* ---------- Regal ---------- */
+.iban {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 10px;
+  margin: 18px auto 0;
+  padding: 24px 28px;
+  border: 1px solid var(--sage-light);
+  border-top: 3px solid var(--sage);
+}
+.iban__label { font-size: 14px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--forest); }
+.iban__number { font-size: inherit; letter-spacing: .03em; white-space: nowrap; }
+.iban .btn { font-family: inherit; cursor: pointer; background: #fff; padding: 8px 22px; font-size: 14px; }
+
+/* ---------- Peu ---------- */
+.footer { padding: 40px 16px 64px; }
+.footer__mono { width: min(260px, 70vw); margin: 0 auto; }
+.footer__msg { font-size: clamp(26px, 4.5vw, 36px); margin-top: 18px; }
+
+/* ---------- Mòbil ---------- */
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .hero { padding: 150px 16px 190px; min-height: 0; }
+  .hero__content { z-index: 1; }
+  .hero h1 { font-size: 66px; }
+  .hero__leaves { display: none; }
+  /* En mòbil, cada ram de fulles va a la seva cantonada */
+  .hero::before, .hero::after {
+    content: ""; position: absolute; pointer-events: none;
+    width: 100%; height: 260px;
+    background: url(img/fulles.png) no-repeat;
+    background-size: 520px auto;
+  }
+  .hero::before { top: 0; right: 0; background-position: right top; }
+  .hero::after  { bottom: 0; left: 0; background-position: left bottom; }
+  .date-row > span:first-child { padding-right: .9em; }
+  .date-row > span:last-child  { padding-left: .9em; }
+  .date-row__mid { padding: .3em 1em; }
+  .nav { font-size: 12px; gap: 12px; }
+  .timeline li { grid-template-columns: 70px 1fr; column-gap: 16px; }
+  .timeline__time { padding-right: 16px; font-size: 20px; }
+}
