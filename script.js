@@ -33,15 +33,15 @@ new IntersectionObserver(([e]) => nav.classList.toggle("is-visible", !e.isInters
    ========================================================= */
 const GOOGLE_FORM = {
   // Ex.: "https://docs.google.com/forms/d/e/1FAIpQLS.../formResponse"
-  action: "",
+  action: "https://docs.google.com/forms/d/e/1FAIpQLSe8JJTRG0z08VgY6cT8EWTs9CwAxMXd5PlAEOl0uj2N6_5Z0Q/formResponse",
   fields: {
-    nom:         "entry.0000000001", // Nom i cognoms
-    assistencia: "entry.0000000002", // Vindràs?
-    adults:      "entry.0000000003", // Adults
-    nens:        "entry.0000000004", // Nens
-    persones:    "entry.0000000005", // Persones (nom i al·lèrgies de cadascú)
-    alergies:    "entry.0000000006", // Resum d'al·lèrgies
-    missatge:    "entry.0000000007", // Missatge per als nuvis
+    nom:         "entry.1075503026", // Nom i cognoms
+    assistencia: "entry.1334130188", // Vindràs?
+    adults:      "entry.258291847",  // Adults
+    nens:        "entry.74005905",   // Nens
+    persones:    "entry.990507568",  // Persones (nom i al·lèrgies de cadascú)
+    alergies:    "entry.823364101",  // Resum d'al·lèrgies
+    missatge:    "entry.172224911",  // Missatge per als nuvis
   },
 };
 
