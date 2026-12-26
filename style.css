@@ -246,6 +246,16 @@ img { max-width: 100%; display: block; }
 .iban__number { font-size: inherit; letter-spacing: .03em; white-space: nowrap; }
 .iban .btn { font-family: inherit; cursor: pointer; background: #fff; padding: 8px 22px; font-size: 14px; }
 
+/* ---------- Pantalles molt estretes ---------- */
+@media (max-width: 400px) {
+  .nav { flex-wrap: wrap; row-gap: 4px; gap: 4px 12px; padding: 10px 8px; }
+  .countdown__grid { flex-wrap: wrap; gap: 10px 18px; }
+  .countdown__grid div { min-width: 54px; }
+  .iban { max-width: 100%; padding: 20px 12px; }
+  .iban__number { font-size: 16px; letter-spacing: 0; white-space: normal; }
+  .counts { gap: 20px; }
+}
+
 /* ---------- Peu ---------- */
 .footer { padding: 40px 16px 64px; }
 .footer__mono { width: min(260px, 70vw); margin: 0 auto; }

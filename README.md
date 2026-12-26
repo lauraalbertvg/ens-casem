@@ -8,7 +8,7 @@ Web de la boda, publicada amb GitHub Pages.
 - `img/` – il·lustracions d'aquarel·la i monograma de la invitació
 
 ## Coses per completar
-- **Horari:** a `index.html`, secció `EL DIA`, copieu el bloc `<li>` comentat per afegir aperitiu, sopar, ball...
+- **Horari:** a `index.html`, secció `EL DIA`, copieu el bloc `<li>` comentat per afegir més moments.
 - **Confirmació:** el formulari de la web envia les respostes a un Google Forms. Cal crear-lo i posar-ne les dades a `script.js` (`GOOGLE_FORM`).
 
 ## Connectar el formulari de confirmació amb Google Forms
