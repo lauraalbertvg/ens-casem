@@ -18,8 +18,9 @@
 
   <nav class="nav" aria-label="Seccions">
     <a href="#inici">Inici</a>
+    <a href="#historia">Història</a>
     <a href="#el-dia">El dia</a>
-    <a href="#com-arribar">Com arribar</a>
+    <a href="#el-lloc">El lloc</a>
     <a href="#confirmacio">Confirmació</a>
     <a href="#regal">Regal</a>
   </nav>
@@ -58,6 +59,67 @@
     </div>
   </section>
 
+  <!-- ============ LA NOSTRA HISTÒRIA ============
+       Per cada moment: una foto (img/historia/...) o un quadre provisional .story__ph,
+       l'any, un títol i una o dues frases. S'alternen sols de costat. -->
+  <section id="historia" class="section section--wide">
+    <h2>La nostra història</h2>
+    <p class="section__intro">Com hem arribat fins aquí</p>
+
+    <ol class="story">
+      <li>
+        <img src="img/historia/2016.jpg" width="900" height="675" loading="lazy" alt="La Laura i l'Albert fent-se una selfie davant de la Seu Vella de Lleida">
+        <div class="story__txt">
+          <div class="story__year">2016</div>
+          <p class="story__title">Ens vam conèixer</p>
+          <p class="story__text">Ens vam conèixer al bar de la Facultat d'Informàtica, on la Laura hi passava les hores amb les seves amigues. La Marta coneixia l'Albert i ens va presentar.</p>
+        </div>
+      </li>
+      <li>
+        <img src="img/historia/2017.jpg" width="900" height="675" loading="lazy" alt="L'Albert i la Laura asseguts a terra amb la Tulha al mig">
+        <div class="story__txt">
+          <div class="story__year">2017</div>
+          <p class="story__title">I vam passar a ser tres</p>
+          <p class="story__text">L'Albert va conèixer la Tulha i va ser amor a primera vista. Des d'aquell dia, la nostra relació va passar a ser cosa de tres… tot i que, siguem sincers, la tercera en discòrdia era la Laura.</p>
+        </div>
+      </li>
+      <li>
+        <img src="img/historia/2022.jpg" width="900" height="674" loading="lazy" alt="L'Albert i la Laura en un ascensor ple de caixes de mobles">
+        <div class="story__txt">
+          <div class="story__year">2022</div>
+          <p class="story__title">Sota el mateix sostre</p>
+          <p class="story__text">Després d'una pandèmia mundial, el 2022 ens vam mudar junts.</p>
+        </div>
+      </li>
+      <li>
+        <img src="img/historia/2023.jpg" width="900" height="675" loading="lazy" alt="La Nara de cadell, estirada a terra al costat del seu llit">
+        <div class="story__txt">
+          <div class="story__year">2023</div>
+          <p class="story__title">Benvinguda, Nara</p>
+          <p class="story__text">El 2023 va aparèixer la Nara a les nostres vides, i a les de tots els que ens envolten… tot i que els nostres amics havien votat que es digués Yoshi.</p>
+        </div>
+      </li>
+      <li>
+        <img src="img/historia/2026.jpg" width="900" height="675" loading="lazy" alt="La Laura i l'Albert amb quimono sota un torii vermell al Japó">
+        <div class="story__txt">
+          <div class="story__year">2026</div>
+          <p class="story__title">El viatge somiat</p>
+          <p class="story__text">Després de molts viatges junts, ens vam aventurar a anar al Japó, el viatge que tant havíem somiat. Però, contra tot pronòstic, no hi va haver anell.</p>
+        </div>
+      </li>
+      <li>
+        <img src="img/historia/promesa.jpg" width="900" height="675" loading="lazy" alt="La Laura i l'Albert fent-se un petó amb dos globus que formen el número 30">
+        <div class="story__txt">
+          <div class="story__year">2026</div>
+          <p class="story__title">I llavors, sí!</p>
+          <p class="story__text">I llavors sí: pel 30è aniversari de la Laura, ens vam prometre.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span></span></div>
+
   <!-- ============ EL DIA ============ -->
   <section id="el-dia" class="section">
     <h2 class="script">El dia</h2>
@@ -89,10 +151,12 @@
 
   <div class="divider" aria-hidden="true"><span></span></div>
 
-  <!-- ============ COM ARRIBAR ============ -->
-  <section id="com-arribar" class="section">
-    <h2 class="script">Com arribar-hi</h2>
+  <!-- ============ EL LLOC ============ -->
+  <section id="el-lloc" class="section">
+    <h2 class="script">El lloc</h2>
     <p class="section__intro">Mas dels Vivencs<br>La Pobla de Claramunt</p>
+
+    <img class="venue-photo" src="img/mas-dels-vivencs.jpg" width="963" height="725" loading="lazy" alt="El Mas dels Vivencs, una masia de pedra amb torre, envoltada de jardí">
 
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Mas+dels+Vivencs+La+Pobla+de+Claramunt" target="_blank" rel="noopener">Obrir a Google Maps</a>
   </section>
@@ -104,11 +168,6 @@
     <h2 class="script">Confirmació</h2>
     <p class="section__intro">Preguem confirmació abans del 12 d'abril</p>
     <form class="rsvp" id="rsvp" novalidate>
-      <label class="field">
-        <span>Nom i cognoms</span>
-        <input type="text" name="nom" autocomplete="name" required>
-      </label>
-
       <fieldset class="field">
         <legend>Vindràs?</legend>
         <div class="choice">
@@ -116,6 +175,12 @@
           <label><input type="radio" name="assistencia" value="No podré venir"> No podré venir</label>
         </div>
       </fieldset>
+
+      <!-- Només es veu si "No podré venir". Si ve, el nom s'agafa de la fitxa "Tu". -->
+      <label class="field" id="nom-field" hidden>
+        <span>Nom i cognoms</span>
+        <input type="text" name="nom" autocomplete="name" required>
+      </label>
 
       <div class="rsvp__si" id="rsvp-si" hidden>
         <div class="field">

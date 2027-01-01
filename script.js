@@ -78,11 +78,11 @@ function renderPeople() {
       <p class="person__title">${p.title}</p>
       <label class="field">
         <span>Nom i cognoms</span>
-        <input type="text" data-key="${p.id}-nom" ${p.me ? 'data-me readonly tabindex="-1"' : ""}
+        <input type="text" data-key="${p.id}-nom" ${p.me ? "data-me" : ""}
                value="${escapeHtml(p.me ? nomInput.value : saved[`${p.id}-nom`] || "")}">
       </label>
       <label class="field">
-        <span>Al·lèrgies o intoleràncies alimentàries</span>
+        <span>Al·lèrgies, intoleràncies i restriccions alimentàries</span>
         <input type="text" data-key="${p.id}-alergies" placeholder="Cap"
                value="${escapeHtml(saved[`${p.id}-alergies`] || "")}">
       </label>
@@ -92,14 +92,19 @@ function renderPeople() {
 form.addEventListener("change", (e) => {
   if (e.target.name === "assistencia") {
     siBlock.hidden = e.target.value !== SI;
+    document.getElementById("nom-field").hidden = e.target.value === SI;
     if (!siBlock.hidden && !peopleEl.children.length) renderPeople();
   }
 });
 form.elements.adults.addEventListener("input", renderPeople);
 form.elements.nens.addEventListener("input", renderPeople);
+// El nom de dalt i el de la fitxa "Tu" són el mateix: s'escrigui on s'escrigui, es copia a l'altre.
 nomInput.addEventListener("input", () => {
   const me = peopleEl.querySelector("[data-me]");
   if (me) me.value = nomInput.value;
+});
+peopleEl.addEventListener("input", (e) => {
+  if (e.target.matches("[data-me]")) nomInput.value = e.target.value;
 });
 
 function showError(msg) { errorEl.textContent = msg; errorEl.hidden = !msg; }
@@ -114,10 +119,12 @@ function collectPeople() {
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const nom = nomInput.value.trim();
   const ve = (form.querySelector('[name="assistencia"]:checked') || {}).value;
-  if (!nom) return showError("Si us plau, escriu el teu nom.");
   if (!ve) return showError("Si us plau, digues-nos si vindràs.");
+  // Si ve, el nom és el de la fitxa "Tu"; si no, el del camp "Nom i cognoms".
+  const me = peopleEl.querySelector("[data-me]");
+  const nom = (ve === SI && me ? me.value : nomInput.value).trim();
+  if (!nom) return showError("Si us plau, escriu el teu nom.");
 
   const values = { nom, assistencia: ve, missatge: form.elements.missatge.value.trim() };
   if (ve === SI) {

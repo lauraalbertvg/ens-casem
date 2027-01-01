@@ -11,6 +11,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
@@ -159,6 +160,53 @@ img { max-width: 100%; display: block; }
 }
 .timeline__what { font-size: 22px; }
 .timeline__where { color: var(--ink-soft); font-size: 16px; }
+
+/* ---------- La nostra història (línia al mig, foto i text alternant) ---------- */
+.section--wide { max-width: 900px; }
+.story { list-style: none; padding: 0; margin: 0 auto; max-width: 780px; position: relative; text-align: left; }
+.story::before {
+  content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--sage);
+}
+.story li {
+  display: grid; grid-template-columns: 1fr 1fr; column-gap: 70px; align-items: center;
+  margin-bottom: 64px; position: relative;
+}
+.story li:last-child { margin-bottom: 0; }
+.story li::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px;
+  background: var(--sage); transform: translate(-50%, -50%) rotate(45deg);
+}
+.story img, .story__ph {
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px;
+}
+.story__ph {
+  background: linear-gradient(135deg, #dfe8df, #c6d6c8);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--sage); font-size: 13px; letter-spacing: .15em; text-transform: uppercase;
+}
+.story__year {
+  font-family: var(--display); font-weight: 200; font-size: 56px; line-height: 1;
+  letter-spacing: .05em; color: var(--forest); margin-bottom: 10px;
+}
+.story__title { font-size: 22px; margin: 0; }
+.story__text { color: var(--ink-soft); font-size: 17px; margin: .3em 0 0; }
+.story li:nth-child(even) > :first-child { order: 2; }
+.story li:nth-child(even) .story__txt { text-align: right; }
+
+@media (max-width: 600px) {
+  .story::before { left: 6px; }
+  .story li { grid-template-columns: 1fr; padding-left: 30px; margin-bottom: 46px; }
+  .story li::after { left: 6px; top: 20px; }
+  .story__txt { display: contents; }
+  .story__year { order: -1; font-size: 40px; }
+  .story li:nth-child(even) > :first-child { order: 0; }
+  .story img, .story__ph { margin-bottom: 12px; }
+  .story li:nth-child(even) .story__txt > * { text-align: left; }
+}
+
+.venue-photo {
+  width: 100%; max-width: 640px; height: auto; margin: 0 auto 2em; border-radius: 3px;
+}
 
 .divider { display: flex; justify-content: center; }
 .divider span {
